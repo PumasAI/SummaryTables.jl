@@ -1,7 +1,7 @@
 using SummaryTables
 using SummaryTables: Table, SpannedCell, to_docx, CellStyle, DocxDefaults, Em, Pt, em, pt
 using SummaryTables: WriteDocx
-using SummaryTables: SortingError
+using SummaryTables: SortingError, Multiple
 const W = WriteDocx
 using Test
 
@@ -669,6 +669,15 @@ end
                 nothing,
             )
             reftest(t, "references/annotations/annotated_float")
+
+            t = Table([
+                Cell(Annotated("A", Multiple("Note 1", "Note 2"))) Cell(Annotated("B", Multiple("Note 3", "Note 5"), label = Multiple("X", SummaryTables.AutoNumbering())))
+                Cell(Annotated("C", Multiple("Note 4"), label = nothing)) Cell(Annotated("D", Multiple()))
+            ])
+            reftest(t, "references/annotations/multiple_annotations")
+
+            @test_throws_message "2 annotations but 1 labels" Annotated("A", Multiple("Note 1", "Note 2"), label = Multiple("X"))
+            @test_throws_message "must be `AutoNumbering()`, `nothing` or a `Multiple`" Annotated("A", Multiple("Note 1", "Note 2"), label = "X")
         end
 
         @testset "manual footnotes" begin

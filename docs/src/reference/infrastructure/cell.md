@@ -162,6 +162,19 @@ cells = [
 Table(cells)
 ```
 
+Pass `SummaryTables.Multiple` as the annotation to give one value several footnotes.
+Their labels are shown together, separated by commas.
+
+```@example
+using SummaryTables
+
+cells = [
+    Cell(Annotated("A1", SummaryTables.Multiple("First reason", "Second reason")))  Cell(Annotated("B1", "Second reason"))
+]
+
+Table(cells)
+```
+
 #### `Superscript`
 
 Displays the wrapped value in superscript style.

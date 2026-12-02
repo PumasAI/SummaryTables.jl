@@ -1,0 +1,9 @@
+━━━━━━━━━━━
+A¹˒²  B^X,3
+ C      D  
+━━━━━━━━━━━
+¹ Note 1
+² Note 2
+³ Note 5
+^X Note 3
+Note 4
