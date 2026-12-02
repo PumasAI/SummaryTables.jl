@@ -463,7 +463,7 @@ end
                 rows = [:group1, :group2], cols = :group3, summarize_rows = :group1 => [mean, std])
             @test length(pt.pages) == 2
             for (i, page) in enumerate(pt.pages)
-                reftest(t, "references/listingtable/pagination_rows=2_summarized_grouplevel_1_$i")
+                reftest(page.table, "references/listingtable/pagination_rows=2_summarized_grouplevel_1_$i")
             end
 
             t = listingtable(df_missing_groups, :value, rows = :A, cols = :B)
