@@ -411,6 +411,37 @@ end
             t = listingtable(unsortable_df, :value, cols = :parameters, rows = [:group2, :group], sort = false)
             reftest(t, "references/listingtable/sort_false")
 
+            df_excluded = transform(df,
+                :value1 => ByRow(v -> v in (2, 7) ? "Reason A" : missing) => :reason_a,
+                :value1 => ByRow(v -> v in (5, 7) ? "Reason B" : missing) => :reason_b,
+                :value1 => ByRow(v -> v in (3, 7) ? "Note" : missing) => :note,
+            )
+            values_string(x) = join(x, ",")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = :group1 => [values_string => "Included"],
+                summarize_cols = [values_string => "Included"],
+                exclude_from_summary = :reason_a)
+            reftest(t, "references/listingtable/exclude_from_summary_one_column")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = [values_string => "Included", length => "N"],
+                exclude_from_summary = ["reason_a", :reason_b],
+                exclusion_prefix = "")
+            reftest(t, "references/listingtable/exclude_from_summary_two_columns")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = [values_string => "Included"],
+                annotate = :note,
+                exclude_from_summary = :reason_a)
+            reftest(t, "references/listingtable/annotate_and_exclude_from_summary")
+
+            @test listingtable(df, :value1, rows = [:group1, :group2], cols = :group3, annotate = [], exclude_from_summary = []).cells ==
+                listingtable(df, :value1, rows = [:group1, :group2], cols = :group3).cells
+
+            df_nothing_reason = transform(df, :value1 => ByRow(v -> v == 2 ? nothing : missing) => :reason)
+            @test_throws_message "contains `nothing`" listingtable(df_nothing_reason, :value1, rows = [:group1, :group2], cols = :group3, exclude_from_summary = :reason)
+
             pt = listingtable(df, :value1, Pagination(rows = 1);
                 rows = [:group1, :group2], cols = :group3)
             for (i, page) in enumerate(pt.pages)
