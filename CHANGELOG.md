@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.9.0 - 2026-12-03
 
 - Added the `annotate`, `exclude_from_summary` and `exclusion_prefix` keywords to `listingtable`, which add footnotes to listed values and, for excluded values, leave them out of the summaries [#171](https://github.com/PumasAI/SummaryTables.jl/pull/171).
 - `Annotated` accepts several annotations via `SummaryTables.Multiple`, each with its own footnote [#171](https://github.com/PumasAI/SummaryTables.jl/pull/171).
