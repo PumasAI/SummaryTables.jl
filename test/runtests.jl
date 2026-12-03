@@ -1,7 +1,7 @@
 using SummaryTables
 using SummaryTables: Table, SpannedCell, to_docx, CellStyle, DocxDefaults, Em, Pt, em, pt
 using SummaryTables: WriteDocx
-using SummaryTables: SortingError
+using SummaryTables: SortingError, Multiple
 const W = WriteDocx
 using Test
 
@@ -411,6 +411,37 @@ end
             t = listingtable(unsortable_df, :value, cols = :parameters, rows = [:group2, :group], sort = false)
             reftest(t, "references/listingtable/sort_false")
 
+            df_excluded = transform(df,
+                :value1 => ByRow(v -> v in (2, 7) ? "Reason A" : missing) => :reason_a,
+                :value1 => ByRow(v -> v in (5, 7) ? "Reason B" : missing) => :reason_b,
+                :value1 => ByRow(v -> v in (3, 7) ? "Note" : missing) => :note,
+            )
+            values_string(x) = join(x, ",")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = :group1 => [values_string => "Included"],
+                summarize_cols = [values_string => "Included"],
+                exclude_from_summary = :reason_a)
+            reftest(t, "references/listingtable/exclude_from_summary_one_column")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = [values_string => "Included", length => "N"],
+                exclude_from_summary = ["reason_a", :reason_b],
+                exclusion_prefix = "")
+            reftest(t, "references/listingtable/exclude_from_summary_two_columns")
+
+            t = listingtable(df_excluded, :value1, rows = [:group1, :group2], cols = :group3,
+                summarize_rows = [values_string => "Included"],
+                annotate = :note,
+                exclude_from_summary = :reason_a)
+            reftest(t, "references/listingtable/annotate_and_exclude_from_summary")
+
+            @test listingtable(df, :value1, rows = [:group1, :group2], cols = :group3, annotate = [], exclude_from_summary = []).cells ==
+                listingtable(df, :value1, rows = [:group1, :group2], cols = :group3).cells
+
+            df_nothing_reason = transform(df, :value1 => ByRow(v -> v == 2 ? nothing : missing) => :reason)
+            @test_throws_message "contains `nothing`" listingtable(df_nothing_reason, :value1, rows = [:group1, :group2], cols = :group3, exclude_from_summary = :reason)
+
             pt = listingtable(df, :value1, Pagination(rows = 1);
                 rows = [:group1, :group2], cols = :group3)
             for (i, page) in enumerate(pt.pages)
@@ -463,7 +494,7 @@ end
                 rows = [:group1, :group2], cols = :group3, summarize_rows = :group1 => [mean, std])
             @test length(pt.pages) == 2
             for (i, page) in enumerate(pt.pages)
-                reftest(t, "references/listingtable/pagination_rows=2_summarized_grouplevel_1_$i")
+                reftest(page.table, "references/listingtable/pagination_rows=2_summarized_grouplevel_1_$i")
             end
 
             t = listingtable(df_missing_groups, :value, rows = :A, cols = :B)
@@ -669,6 +700,15 @@ end
                 nothing,
             )
             reftest(t, "references/annotations/annotated_float")
+
+            t = Table([
+                Cell(Annotated("A", Multiple("Note 1", "Note 2"))) Cell(Annotated("B", Multiple("Note 3", "Note 5"), label = Multiple("X", SummaryTables.AutoNumbering())))
+                Cell(Annotated("C", Multiple("Note 4"), label = nothing)) Cell(Annotated("D", Multiple()))
+            ])
+            reftest(t, "references/annotations/multiple_annotations")
+
+            @test_throws_message "2 annotations but 1 labels" Annotated("A", Multiple("Note 1", "Note 2"), label = Multiple("X"))
+            @test_throws_message "must be `AutoNumbering()`, `nothing` or a `Multiple`" Annotated("A", Multiple("Note 1", "Note 2"), label = "X")
         end
 
         @testset "manual footnotes" begin

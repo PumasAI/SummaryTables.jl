@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the `annotate`, `exclude_from_summary` and `exclusion_prefix` keywords to `listingtable`, which add footnotes to listed values and, for excluded values, leave them out of the summaries [#171](https://github.com/PumasAI/SummaryTables.jl/pull/171).
+- `Annotated` accepts several annotations via `SummaryTables.Multiple`, each with its own footnote [#171](https://github.com/PumasAI/SummaryTables.jl/pull/171).
 - Typst tables now have the same row height and line spacing in multiline cells for every font [#166](https://github.com/PumasAI/SummaryTables.jl/pull/166).
 - Fixed `table_one` with `show_pvalues = true` throwing a `DimensionMismatch` when a categorical column stored as a plain vector has a level absent from one group; such levels now count as zero in the chi-square test [#165](https://github.com/PumasAI/SummaryTables.jl/pull/165).
 

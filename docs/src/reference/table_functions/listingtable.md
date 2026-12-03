@@ -478,6 +478,78 @@ listingtable(data, :value, rows = :group1, cols = :group2,
     summarize_rows = [NumberFormat(digits = 4) ∘ mean => "Mean"])
 ```
 
+## Keyword: `annotate`
+
+A column name, or a vector of column names, whose values are shown as footnotes on the raw values.
+A value of `missing` means no annotation.
+Unlike `exclude_from_summary`, annotated values are still included in the summaries.
+
+```@example
+using DataFrames
+using SummaryTables
+using Statistics
+
+data = DataFrame(
+    value = 1:6,
+    group1 = repeat(["A", "B", "C"], 2),
+    group2 = repeat(["D", "E"], inner = 3),
+    note = [missing, "Below quantification limit", missing, missing, missing, missing],
+)
+
+listingtable(data, :value, rows = :group1, cols = :group2,
+    summarize_rows = [mean => "Mean"],
+    annotate = :note)
+```
+
+## Keyword: `exclude_from_summary`
+
+A column name, or a vector of column names, marking raw values that are listed but left out of the summaries.
+A value of `missing` means the raw value is included, any other value is a reason for excluding it.
+Excluded values are annotated with their reasons, so each reason gets its own footnote.
+Each reason is prefixed with `"Excluded from summary: "` so readers can tell which values the summaries leave out.
+If all values of a summary group are excluded, the summary functions receive an empty vector, so functions like `minimum` that fail on empty input need to handle that case, e.g. `x -> isempty(x) ? "NC" : minimum(x)`.
+
+```@example
+using DataFrames
+using SummaryTables
+using Statistics
+
+data = DataFrame(
+    value = 1:6,
+    group1 = repeat(["A", "B", "C"], 2),
+    group2 = repeat(["D", "E"], inner = 3),
+    reason1 = [missing, "Outside time window", missing, missing, missing, "Outside time window"],
+    reason2 = [missing, missing, missing, missing, "Sample hemolyzed", "Sample hemolyzed"],
+)
+
+listingtable(data, :value, rows = :group1, cols = :group2,
+    summarize_rows = [length => "N", mean => "Mean"],
+    exclude_from_summary = [:reason1, :reason2])
+```
+
+## Keyword: `exclusion_prefix`
+
+The text prepended to each reason from `exclude_from_summary`, combined via `Concat(exclusion_prefix, reason)` so it can be any value a cell can hold.
+The default is `"Excluded from summary: "`, pass `""` to show the reasons unchanged.
+
+```@example
+using DataFrames
+using SummaryTables
+using Statistics
+
+data = DataFrame(
+    value = 1:6,
+    group1 = repeat(["A", "B", "C"], 2),
+    group2 = repeat(["D", "E"], inner = 3),
+    reason = [missing, "Outside time window", missing, missing, missing, missing],
+)
+
+listingtable(data, :value, rows = :group1, cols = :group2,
+    summarize_rows = [mean => "Mean"],
+    exclude_from_summary = :reason,
+    exclusion_prefix = Concat(Styled("Not in summary", italic = true), " - "))
+```
+
 ## Keyword: `sort`
 
 By default, group entries are sorted.

@@ -84,6 +84,9 @@ struct ListingTable
     gdf_rowsummary::DataFrames.GroupedDataFrame
     colsummary::Summary
     gdf_colsummary::DataFrames.GroupedDataFrame
+    annotation_columns::Vector{Symbol}
+    exclusion_columns::Vector{Symbol}
+    exclusion_prefix
 end
 
 """
@@ -238,6 +241,9 @@ end
         summarize_rows = [],
         summarize_cols = [],
         variable_header = true,
+        annotate = nothing,
+        exclude_from_summary = nothing,
+        exclusion_prefix = "Excluded from summary: ",
         label_key = default,
         table_kwargs...
     )
@@ -273,6 +279,19 @@ Create a listing table `Table` from `table` which displays raw values from colum
 - `format = nothing`: A `NumberFormat` applied to the raw values of `variable`.
   Summary values are not affected by it because their formatting can be controlled by
   wrapping the summary functions, for example `NumberFormat(digits = 2) ∘ mean` instead of `mean`.
+- `annotate = nothing`: A column name, or a vector of column names, whose values are shown as footnotes
+  on the raw values of `variable`, without affecting the summaries.
+  A value of `missing` means no annotation, any other value becomes a footnote via `Annotated`.
+- `exclude_from_summary = nothing`: A column name, or a vector of column names, whose values mark
+  raw values of `variable` that are listed but left out of the summaries in `summarize_rows` and `summarize_cols`.
+  A value of `missing` means the raw value is included, any other value is a reason for excluding it.
+  An excluded raw value is annotated with its reasons via `Annotated`, so each reason gets its own footnote.
+  If a raw value also has annotations from `annotate`, those come first.
+  If all values of a summary group are excluded, the summary functions receive an empty vector,
+  so functions like `minimum` that fail on empty input need to handle that case, e.g. `x -> isempty(x) ? "NC" : minimum(x)`.
+- `exclusion_prefix = "Excluded from summary: "`: Prepended to each reason from `exclude_from_summary`
+  in its footnote via `Concat(exclusion_prefix, reason)`, so readers can tell that the value is not part of the summaries.
+  Pass `""` to show the reasons unchanged.
 - `sort = true`: Sort the input table before grouping. Pre-sort as desired and set to `false` when you want to maintain a specific group order or are using non-sortable objects as group keys.
 
 Column names for `variable`, `rows`, and `cols` can be automatically retrieved from the table's column metadata using the key specified by the `label_key` default (which is `"label"` unless changed via `defaults!` or `with_defaults`). Manual names provided via the pair syntax (e.g., `:column => "Custom Name"`) take precedence over metadata labels.
@@ -308,12 +327,17 @@ function listingtable(table, variable, pagination::Union{Nothing,Pagination} = n
     variable_header = true,
     sort = true,
     format = nothing,
+    annotate = nothing,
+    exclude_from_summary = nothing,
+    exclusion_prefix = "Excluded from summary: ",
     table_kwargs...)
 
     
     df = DataFrames.DataFrame(table)
         
     var = Variable(df, variable)
+    annotation_columns = get_note_columns(df, annotate, :annotate)
+    exclusion_columns = get_note_columns(df, exclude_from_summary, :exclude_from_summary)
     
     rowgroups = make_groups(df, rows)
     colgroups = make_groups(df, cols)
@@ -325,7 +349,7 @@ function listingtable(table, variable, pagination::Union{Nothing,Pagination} = n
     colsummary = Summary(summarize_cols, colsymbols)
     
     if pagination === nothing
-        return _listingtable(df, var, rowgroups, colgroups, rowsummary, colsummary; variable_header, sort, format, table_kwargs...)
+        return _listingtable(df, var, rowgroups, colgroups, rowsummary, colsummary, annotation_columns, exclusion_columns, exclusion_prefix; variable_header, sort, format, table_kwargs...)
     else
         check_pagination_options(pagination, :listingtable, [:rows, :cols])
 
@@ -342,7 +366,7 @@ function listingtable(table, variable, pagination::Union{Nothing,Pagination} = n
             colgrouped = DataFrames.groupby(DataFrame(rowgrouped[r_indices]), paginated_colgroupers; sort)
             colgroup_indices = 1:length(colgrouped)
             for c_indices in Iterators.partition(colgroup_indices, something(paginate_cols, length(colgroup_indices)))
-                t = _listingtable(DataFrame(colgrouped[c_indices]), var, rowgroups, colgroups, rowsummary, colsummary; variable_header, sort, format, table_kwargs...)
+                t = _listingtable(DataFrame(colgrouped[c_indices]), var, rowgroups, colgroups, rowsummary, colsummary, annotation_columns, exclusion_columns, exclusion_prefix; variable_header, sort, format, table_kwargs...)
                 push!(pages, Page(
                     ListingPageMetadata(
                         cols = paginate_cols === nothing ? GroupKey[] : GroupKey.(keys(colgrouped)[c_indices]),
@@ -354,6 +378,44 @@ function listingtable(table, variable, pagination::Union{Nothing,Pagination} = n
         end
         return PaginatedTable(pages)
     end
+end
+
+get_note_columns(df, ::Nothing, keyword) = Symbol[]
+get_note_columns(df, column::Union{Symbol,String}, keyword) = get_note_columns(df, [column], keyword)
+
+function get_note_columns(df, columns::AbstractVector, keyword)
+    symbols = Symbol[Symbol(column) for column in columns]
+    for symbol in symbols
+        if any(isnothing, df[!, symbol])
+            throw(ArgumentError("Column `$symbol` passed to `$keyword` contains `nothing`. Use `missing` for values without an entry."))
+        end
+    end
+    return symbols
+end
+
+function summary_operation(variable::Variable, exclusion_columns::Vector{Symbol}, func, name)
+    isempty(exclusion_columns) && return variable.symbol => func => name
+    function summarize_included(values, reason_columns...)
+        included = trues(length(values))
+        for reasons in reason_columns
+            included .&= ismissing.(reasons)
+        end
+        return func(values[included])
+    end
+    return [variable.symbol; exclusion_columns] => summarize_included => name
+end
+
+function cell_notes(data, columns)
+    notes = [only(data[!, column]) for column in columns]
+    return filter(!ismissing, notes)
+end
+
+prefixed(prefix, note) = prefix == "" ? note : Concat(prefix, note)
+
+function annotated(value, notes)
+    isempty(notes) && return value
+    length(notes) == 1 && return Annotated(value, only(notes))
+    return Annotated(value, Multiple(notes...))
 end
 
 struct TooManyRowsError <: Exception
@@ -378,7 +440,10 @@ function _listingtable(
         rowgroups::Vector{Group},
         colgroups::Vector{Group},
         rowsummary::Summary,
-        colsummary::Summary;
+        colsummary::Summary,
+        annotation_columns::Vector{Symbol},
+        exclusion_columns::Vector{Symbol},
+        exclusion_prefix;
         variable_header::Bool,
         sort::Bool,
         format::Union{Nothing,NumberFormat},
@@ -390,7 +455,7 @@ function _listingtable(
     groups = vcat(rowsymbols, colsymbols)
 
     # remove unneeded columns from the dataframe
-    used_columns = [variable.symbol; rowsymbols; colsymbols]
+    used_columns = [variable.symbol; rowsymbols; colsymbols; annotation_columns; exclusion_columns]
     if sort && !isempty(groups)
         try
             df = Base.sort(df, groups, lt = natural_lt)
@@ -423,14 +488,14 @@ function _listingtable(
     rowsummary_groups = vcat(rowsymbols[1:rowsummary.groupindex], colsymbols)
     gdf_rowsummary = DataFrames.combine(
         DataFrames.groupby(df, rowsummary_groups),
-        [variable.symbol => a.func => "____$i" for (i, a) in enumerate(rowsummary.analyses)]...,
+        [summary_operation(variable, exclusion_columns, a.func, "____$i") for (i, a) in enumerate(rowsummary.analyses)]...,
         ungroup = false
     )
 
     colsummary_groups = vcat(rowsymbols, colsymbols[1:colsummary.groupindex])
     gdf_colsummary = DataFrames.combine(
         DataFrames.groupby(df, colsummary_groups),
-        [variable.symbol => a.func => "____$i" for (i, a) in enumerate(colsummary.analyses)]...,
+        [summary_operation(variable, exclusion_columns, a.func, "____$i") for (i, a) in enumerate(colsummary.analyses)]...,
         ungroup = false
     )
 
@@ -450,6 +515,9 @@ function _listingtable(
         gdf_rowsummary,
         colsummary,
         gdf_colsummary,
+        annotation_columns,
+        exclusion_columns,
+        exclusion_prefix,
     )
 
     cl, i_header, rowgap_indices = get_cells(lt; variable_header, format)
@@ -584,13 +652,19 @@ function get_cells(l::ListingTable; variable_header::Bool, format::Union{Nothing
 
                     if data === nothing
                         value = ""
+                        notes = []
                     else
                         value = only(getproperty(data, l.variable.symbol))
+                        notes = [
+                            cell_notes(data, l.annotation_columns);
+                            prefixed.(Ref(l.exclusion_prefix), cell_notes(data, l.exclusion_columns))
+                        ]
                     end
                     row = rowoffset + i_row
                     col = coloffset + i_col
-                    formatted = format === nothing ? value : format(value)
-                    cell = SpannedCell(row, col, format_value(formatted), listingtable_body())
+                    formatted = format_value(format === nothing ? value : format(value))
+                    cellvalue = annotated(formatted, notes)
+                    cell = SpannedCell(row, col, cellvalue, listingtable_body())
                     push!(cells, cell)
                 end
             end

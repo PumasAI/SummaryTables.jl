@@ -41,6 +41,23 @@ end
 
 struct AutoNumbering end
 
+# Signals that a given annotation should have no label.
+# This is useful for cases where the value itself is the label
+# for example when printing NA or - for a missing value.
+# You would not want a superscript label for every one of those.
+struct NoLabel end
+
+"""
+    Multiple(args...)
+
+Holds several annotations, or their labels, for one [`Annotated`](@ref) value,
+for example `Annotated(1.23, Multiple("Reason A", "Reason B"))`.
+"""
+struct Multiple
+    args::Tuple
+    Multiple(args...) = new(args)
+end
+
 """
     Annotated(value, annotation; label = AutoNumbering())
 
@@ -50,21 +67,53 @@ If the `label` keyword is `AutoNumbering()`, annotations will be given number la
 from 1 to N in the order of their appearance. If it is `nothing`, no label will be
 shown. Any other `label` will be used directly as the footnote label.
 
+To give one value several footnotes, pass `SummaryTables.Multiple(annotation1, annotation2, ...)`
+as `annotation`. The labels are shown together, separated by commas, for example `1.23¹˒²`.
+In that case, `label` is either `AutoNumbering()` or `nothing`, which applies to all
+annotations, or a `SummaryTables.Multiple` with one label per annotation.
+
 Each unique label must be paired with a unique annotation, but the same
 combination can exist multiple times in a single table.
 """
-Annotated(value, annotation; label = AutoNumbering()) = Annotated(value, annotation, label)
+Annotated(value, annotation; label = AutoNumbering()) = Annotated(value, annotation, checked_label(annotation, label))
+
+checked_label(annotation, label) = label
+checked_label(::Multiple, label::Union{AutoNumbering,Nothing,NoLabel}) = label
+function checked_label(annotations::Multiple, labels::Multiple)
+    n_annotations = length(annotations.args)
+    n_labels = length(labels.args)
+    n_annotations == n_labels || throw(ArgumentError("Got $n_annotations annotations but $n_labels labels."))
+    return labels
+end
+checked_label(::Multiple, label) = throw(ArgumentError("With `Multiple` annotations, `label` must be `AutoNumbering()`, `nothing` or a `Multiple` of labels, got $(repr(label))."))
+
+annotation_label_pairs(x::Annotated) = annotation_label_pairs(x.annotation, x.label)
+annotation_label_pairs(annotation, label) = ((annotation, label),)
+annotation_label_pairs(annotations::Multiple, label) = ((annotation, label) for annotation in annotations.args)
+annotation_label_pairs(annotations::Multiple, labels::Multiple) = zip(annotations.args, labels.args)
 
 struct ResolvedAnnotation
     value
     label
 end
 
-# Signals that a given annotation should have no label.
-# This is useful for cases where the value itself is the label
-# for example when printing NA or - for a missing value.
-# You would not want a superscript label for every one of those.
-struct NoLabel end
+resolved_label(x::Annotated, annotations) = resolved_label(x.annotation, annotations)
+resolved_label(annotation, annotations) = annotations[annotation]
+
+function resolved_label(multiple::Multiple, annotations)
+    labels = filter(!=(NoLabel()), [annotations[annotation] for annotation in multiple.args])
+    isempty(labels) && return NoLabel()
+    return Concat(comma_separated(labels)...)
+end
+
+function comma_separated(labels)
+    separated = Any[]
+    for (i, label) in enumerate(labels)
+        i > 1 && push!(separated, ",")
+        push!(separated, label)
+    end
+    return separated
+end
 
 function resolve_annotations(cells::AbstractVector{<:SpannedCell})
     annotations = collect_annotations(cells)
@@ -120,17 +169,19 @@ function collect_annotations!(annotations, c::Concat)
 end
 
 function collect_annotations!(annotations, x::Annotated)
-    if haskey(annotations, x.annotation)
-        if annotations[x.annotation] != x.label
-            error("Found the same annotation $(repr(x.annotation)) with two different labels: $(repr(x.label)) and $(repr(annotations[x.annotation])).")
+    for (annotation, label) in annotation_label_pairs(x)
+        if haskey(annotations, annotation)
+            if annotations[annotation] != label
+                error("Found the same annotation $(repr(annotation)) with two different labels: $(repr(label)) and $(repr(annotations[annotation])).")
+            end
+        else
+            annotations[annotation] = label
         end
-    else
-        annotations[x.annotation] = x.label
     end
     return
 end
 
-resolve_annotation(x, annotations) = recursive_replace(x, y -> y isa Annotated, a -> ResolvedAnnotation(a.value, annotations[a.annotation]))
+resolve_annotation(x, annotations) = recursive_replace(x, y -> y isa Annotated, a -> ResolvedAnnotation(a.value, resolved_label(a, annotations)))
 
 function get_annotation_labels(s::Symbol)
     if s === :numbers

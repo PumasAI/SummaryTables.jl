@@ -183,7 +183,7 @@
         </w:trPr>
         <w:tc>
           <w:tcPr>
-            <w:gridSpan w:val="5"/>
+            <w:gridSpan w:val="4"/>
             <w:tcBorders>
               <w:bottom w:val="single" w:color="auto" w:sz="8"/>
               <w:end w:val="none" w:color="auto" w:sz="8"/>
@@ -224,7 +224,7 @@
         </w:tc>
         <w:tc>
           <w:tcPr>
-            <w:gridSpan w:val="3"/>
+            <w:gridSpan w:val="2"/>
             <w:tcBorders>
               <w:bottom w:val="single" w:color="auto" w:sz="6"/>
               <w:end w:val="none" w:color="auto" w:sz="6"/>
@@ -243,7 +243,7 @@
               <w:rPr>
                 <w:b/>
               </w:rPr>
-              <w:t>parameters</w:t>
+              <w:t>group3</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -285,13 +285,7 @@
             </w:pPr>
             <w:r>
               <w:rPr/>
-              <w:t>T</w:t>
-            </w:r>
-            <w:r>
-              <w:rPr>
-                <w:vertAlign w:val="subscript"/>
-              </w:rPr>
-              <w:t>max</w:t>
+              <w:t>c</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -306,36 +300,7 @@
             </w:pPr>
             <w:r>
               <w:rPr/>
-              <w:t>C</w:t>
-            </w:r>
-            <w:r>
-              <w:rPr>
-                <w:vertAlign w:val="superscript"/>
-              </w:rPr>
-              <w:t>max</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>One Line</w:t>
-            </w:r>
-            <w:r>
-              <w:rPr/>
-              <w:br w:type="textWrapping"/>
-            </w:r>
-            <w:r>
-              <w:rPr/>
-              <w:t>Another Line</w:t>
+              <w:t>d</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -344,6 +309,23 @@
         <w:trPr>
           <w:tblHeader/>
         </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar/>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="start"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:b/>
+              </w:rPr>
+              <w:t>group1</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
         <w:tc>
           <w:tcPr>
             <w:tcMar/>
@@ -363,24 +345,7 @@
         </w:tc>
         <w:tc>
           <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="start"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr>
-                <w:b/>
-              </w:rPr>
-              <w:t>group</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:gridSpan w:val="3"/>
+            <w:gridSpan w:val="2"/>
             <w:tcMar/>
             <w:vAlign w:val="top"/>
           </w:tcPr>
@@ -392,7 +357,7 @@
               <w:rPr>
                 <w:b/>
               </w:rPr>
-              <w:t>value</w:t>
+              <w:t>value1</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -403,7 +368,7 @@
         </w:trPr>
         <w:tc>
           <w:tcPr>
-            <w:gridSpan w:val="5"/>
+            <w:gridSpan w:val="4"/>
             <w:tcBorders>
               <w:bottom w:val="single" w:color="auto" w:sz="6"/>
               <w:end w:val="none" w:color="auto" w:sz="6"/>
@@ -430,7 +395,7 @@
             </w:pPr>
             <w:r>
               <w:rPr/>
-              <w:t>1</w:t>
+              <w:t>a</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -445,7 +410,7 @@
             </w:pPr>
             <w:r>
               <w:rPr/>
-              <w:t>1</w:t>
+              <w:t>e</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -461,70 +426,6 @@
             <w:r>
               <w:rPr/>
               <w:t>1</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>5</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>9</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-      </w:tr>
-      <w:tr>
-        <w:trPr/>
-        <w:tc>
-          <w:tcPr>
-            <w:vMerge w:val="continue"/>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="start"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t></w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="start"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>3</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -543,122 +444,15 @@
             </w:r>
           </w:p>
         </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>7</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>11</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-      </w:tr>
-      <w:tr>
-        <w:trPr/>
-        <w:tc>
-          <w:tcPr>
-            <w:vMerge w:val="restart"/>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="start"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>2</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="start"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>2</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>2</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>6</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>10</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
       </w:tr>
       <w:tr>
         <w:trPr/>
         <w:tc>
           <w:tcPr>
             <w:vMerge w:val="continue"/>
-            <w:tcMar/>
+            <w:tcMar>
+              <w:bottom w:w="60"/>
+            </w:tcMar>
             <w:vAlign w:val="top"/>
           </w:tcPr>
           <w:p>
@@ -673,7 +467,9 @@
         </w:tc>
         <w:tc>
           <w:tcPr>
-            <w:tcMar/>
+            <w:tcMar>
+              <w:bottom w:w="60"/>
+            </w:tcMar>
             <w:vAlign w:val="top"/>
           </w:tcPr>
           <w:p>
@@ -682,13 +478,32 @@
             </w:pPr>
             <w:r>
               <w:rPr/>
-              <w:t>4</w:t>
+              <w:t>f</w:t>
             </w:r>
           </w:p>
         </w:tc>
         <w:tc>
           <w:tcPr>
-            <w:tcMar/>
+            <w:tcMar>
+              <w:bottom w:w="60"/>
+            </w:tcMar>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr/>
+              <w:t>2</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar>
+              <w:bottom w:w="60"/>
+            </w:tcMar>
             <w:vAlign w:val="top"/>
           </w:tcPr>
           <w:p>
@@ -698,36 +513,6 @@
             <w:r>
               <w:rPr/>
               <w:t>4</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>8</w:t>
-            </w:r>
-          </w:p>
-        </w:tc>
-        <w:tc>
-          <w:tcPr>
-            <w:tcMar/>
-            <w:vAlign w:val="top"/>
-          </w:tcPr>
-          <w:p>
-            <w:pPr>
-              <w:jc w:val="center"/>
-            </w:pPr>
-            <w:r>
-              <w:rPr/>
-              <w:t>12</w:t>
             </w:r>
           </w:p>
         </w:tc>
@@ -736,7 +521,137 @@
         <w:trPr/>
         <w:tc>
           <w:tcPr>
-            <w:gridSpan w:val="5"/>
+            <w:tcMar>
+              <w:top w:w="60"/>
+            </w:tcMar>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar>
+              <w:top w:w="60"/>
+            </w:tcMar>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="start"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:b/>
+              </w:rPr>
+              <w:t>mean</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar>
+              <w:top w:w="60"/>
+            </w:tcMar>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr/>
+              <w:t>1.5</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar>
+              <w:top w:w="60"/>
+            </w:tcMar>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr/>
+              <w:t>3.5</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr/>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar/>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar/>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="start"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:b/>
+              </w:rPr>
+              <w:t>std</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar/>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr/>
+              <w:t>0.707</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcMar/>
+            <w:vAlign w:val="top"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr/>
+              <w:t>0.707</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr/>
+        <w:tc>
+          <w:tcPr>
+            <w:gridSpan w:val="4"/>
             <w:tcBorders>
               <w:bottom w:val="single" w:color="auto" w:sz="8"/>
               <w:end w:val="none" w:color="auto" w:sz="8"/>
