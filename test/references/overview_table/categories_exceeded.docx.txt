@@ -48,10 +48,10 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading1">
     <w:pPr>
+      <w:spacing w:before="240" w:after="200"/>
       <w:rPr>
         <w:sz w:val="40"/>
       </w:rPr>
-      <w:spacing w:before="240" w:after="200"/>
     </w:pPr>
     <w:name w:val="Heading 1"/>
     <w:link w:val="Heading1Char"/>
@@ -67,10 +67,10 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading2">
     <w:pPr>
+      <w:spacing w:before="200" w:after="160"/>
       <w:rPr>
         <w:sz w:val="32"/>
       </w:rPr>
-      <w:spacing w:before="200" w:after="160"/>
     </w:pPr>
     <w:name w:val="Heading 2"/>
     <w:link w:val="Heading2Char"/>
@@ -86,10 +86,10 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading3">
     <w:pPr>
+      <w:spacing w:before="160" w:after="120"/>
       <w:rPr>
         <w:sz w:val="28"/>
       </w:rPr>
-      <w:spacing w:before="160" w:after="120"/>
     </w:pPr>
     <w:name w:val="Heading 3"/>
     <w:link w:val="Heading3Char"/>
@@ -105,10 +105,10 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading4">
     <w:pPr>
+      <w:spacing w:before="120" w:after="80"/>
       <w:rPr>
         <w:sz w:val="24"/>
       </w:rPr>
-      <w:spacing w:before="120" w:after="80"/>
     </w:pPr>
     <w:name w:val="Heading 4"/>
     <w:link w:val="Heading4Char"/>
@@ -124,11 +124,11 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading5">
     <w:pPr>
+      <w:spacing w:before="120" w:after="80"/>
       <w:rPr>
         <w:i/>
         <w:sz w:val="22"/>
       </w:rPr>
-      <w:spacing w:before="120" w:after="80"/>
     </w:pPr>
     <w:name w:val="Heading 5"/>
     <w:link w:val="Heading5Char"/>
@@ -144,11 +144,11 @@
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading6">
     <w:pPr>
+      <w:spacing w:before="120" w:after="80"/>
       <w:rPr>
         <w:i/>
         <w:sz w:val="20"/>
       </w:rPr>
-      <w:spacing w:before="120" w:after="80"/>
     </w:pPr>
     <w:name w:val="Heading 6"/>
     <w:link w:val="Heading6Char"/>
