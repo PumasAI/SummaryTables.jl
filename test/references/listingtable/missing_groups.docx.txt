@@ -176,6 +176,7 @@
           <w:start w:w="85"/>
           <w:end w:w="85"/>
         </w:tblCellMar>
+        <w:tblLook w:val="0600" w:firstRow="false" w:lastRow="false" w:firstColumn="false" w:lastColumn="false" w:noHBand="true" w:noVBand="true"/>
       </w:tblPr>
       <w:tr>
         <w:trPr>
@@ -192,7 +193,9 @@
             <w:hideMark/>
           </w:tcPr>
           <w:p>
-            <w:pPr/>
+            <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
+            </w:pPr>
           </w:p>
         </w:tc>
       </w:tr>
@@ -207,6 +210,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
           </w:p>
@@ -226,6 +230,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -248,6 +253,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
           </w:p>
@@ -259,6 +265,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -274,6 +281,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -289,6 +297,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -309,6 +318,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="start"/>
             </w:pPr>
             <w:r>
@@ -327,6 +337,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -353,7 +364,9 @@
             <w:hideMark/>
           </w:tcPr>
           <w:p>
-            <w:pPr/>
+            <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
+            </w:pPr>
           </w:p>
         </w:tc>
       </w:tr>
@@ -366,6 +379,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="start"/>
             </w:pPr>
             <w:r>
@@ -381,6 +395,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -396,6 +411,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -411,6 +427,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -429,6 +446,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="start"/>
             </w:pPr>
             <w:r>
@@ -444,6 +462,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -459,6 +478,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -474,6 +494,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -492,6 +513,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="start"/>
             </w:pPr>
             <w:r>
@@ -507,6 +529,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -522,6 +545,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -537,6 +561,7 @@
           </w:tcPr>
           <w:p>
             <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
               <w:jc w:val="center"/>
             </w:pPr>
             <w:r>
@@ -559,7 +584,9 @@
             <w:hideMark/>
           </w:tcPr>
           <w:p>
-            <w:pPr/>
+            <w:pPr>
+              <w:spacing w:before="0" w:after="0"/>
+            </w:pPr>
           </w:p>
         </w:tc>
       </w:tr>

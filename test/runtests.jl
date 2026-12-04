@@ -1380,6 +1380,14 @@ end
     @test_throws "must be a `Pt` length" DocxDefaults(base_fontsize = 20)
 end
 
+@testset "docx tables ignore host document defaults" begin
+    t = Table([SpannedCell(1, 1, "A"), SpannedCell(2, 1, "B")], 1, nothing; footnotes = ["F"])
+    xml = string(WriteDocx.to_xml(to_docx(t)))
+    @test count("<w:p>", xml) == 6
+    @test count("""<w:p><w:pPr><w:spacing w:before="0" w:after="0"/>""", xml) == 6
+    @test occursin("""<w:tblLook w:val="0600" w:firstRow="false" w:lastRow="false" w:firstColumn="false" w:lastColumn="false" w:noHBand="true" w:noVBand="true"/></w:tblPr>""", xml)
+end
+
 @testset "Defaults" begin
     # Test that with_defaults works temporarily and doesn't affect subsequent code
     original_defaults = SummaryTables.defaults()

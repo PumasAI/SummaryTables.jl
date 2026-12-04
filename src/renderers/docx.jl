@@ -57,7 +57,7 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
 
     function full_width_border_row(sz; header = false)
         WriteDocx.TableRow(
-            [WriteDocx.TableCell([WriteDocx.Paragraph([])],
+            [WriteDocx.TableCell([docx_paragraph([])],
             WriteDocx.TableCellProperties(
                 gridspan = size(matrix, 2),
                 borders = WriteDocx.TableCellBorders(
@@ -89,7 +89,7 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
             index = matrix[row, col]
             if index == 0
                 push!(rowcells, WriteDocx.TableCell([
-                    WriteDocx.Paragraph([
+                    docx_paragraph([
                         WriteDocx.Run([
                             WriteDocx.Text("")
                         ])
@@ -134,7 +134,7 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
         end
         footnote_para_props = WriteDocx.ParagraphProperties(justification = docx_justification(style.footnote_halign))
         annotation_row = WriteDocx.TableRow([WriteDocx.TableCell(
-            [WriteDocx.Paragraph(elements, footnote_para_props)],
+            [docx_paragraph(elements, footnote_para_props)],
             WriteDocx.TableCellProperties(gridspan = size(matrix, 2))
         )])
         push!(tablerows, annotation_row)
@@ -151,10 +151,17 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
             # this spacing allows adjacent column underlines to be ever-so-slightly spaced apart,
             # which is otherwise not possible to achieve in Word (aside from adding empty spacing columns maybe)
             spacing = 1 * WriteDocx.pt,
+            look = WriteDocx.TableLook(), # stops the host document's default table style from adding borders
         )
     )
 
     return tablenode
+end
+
+# explicit zero spacing keeps the paragraph spacing of the host document's styles out of the table
+function docx_paragraph(runs, properties = WriteDocx.ParagraphProperties())
+    zero_spacing = WriteDocx.ParagraphProperties(spacing = WriteDocx.Spacing(before = 0 * WriteDocx.pt, after = 0 * WriteDocx.pt))
+    return WriteDocx.Paragraph(runs, merge_props(properties, zero_spacing))
 end
 
 docx_justification(halign::Symbol) =
@@ -279,7 +286,7 @@ function docx_cell(row, col, cell, rowgaps, colgaps, measures)
     cellprops = cell_properties(cell, row, col, vertical_merge, gridspan, rowgaps, colgaps, measures)
 
     WriteDocx.TableCell([
-        WriteDocx.Paragraph(runs, paraproperties),
+        docx_paragraph(runs, paraproperties),
     ], cellprops)
 end
 
