@@ -1388,6 +1388,14 @@ end
     @test occursin("""<w:tblLook w:val="0600" w:firstRow="false" w:lastRow="false" w:firstColumn="false" w:lastColumn="false" w:noHBand="true" w:noVBand="true"/></w:tblPr>""", xml)
 end
 
+@testset "QuartoNotebookRunner openxml output" begin
+    t = Table([SpannedCell(1, 1, "A"), SpannedCell(2, 1, "B")], 1, nothing)
+    openxml = sprint(show, MIME"QuartoNotebookRunner/openxml"(), t)
+    trailing_paragraph = """<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>"""
+    @test openxml == string(WriteDocx.to_xml(to_docx(t))) * trailing_paragraph
+    @test startswith(openxml, "<w:tbl>")
+end
+
 @testset "Defaults" begin
     # Test that with_defaults works temporarily and doesn't affect subsequent code
     original_defaults = SummaryTables.defaults()

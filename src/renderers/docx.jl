@@ -158,6 +158,17 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
     return tablenode
 end
 
+function Base.show(io::IO, ::MIME"QuartoNotebookRunner/openxml", ct::Table)
+    print(io, WriteDocx.to_xml(to_docx(ct)))
+    # Quarto nests captioned tables in a table cell, which Word rejects unless the cell ends with a paragraph
+    print(io, WriteDocx.to_xml(collapsed_paragraph()))
+end
+
+collapsed_paragraph() = WriteDocx.Paragraph([], WriteDocx.ParagraphProperties(
+    spacing = WriteDocx.Spacing(before = 0 * WriteDocx.pt, after = 0 * WriteDocx.pt, line = 1 * WriteDocx.pt),
+    run_properties = WriteDocx.RunProperties(size = 1 * WriteDocx.pt),
+))
+
 # explicit zero spacing keeps the paragraph spacing of the host document's styles out of the table
 function docx_paragraph(runs, properties = WriteDocx.ParagraphProperties())
     zero_spacing = WriteDocx.ParagraphProperties(spacing = WriteDocx.Spacing(before = 0 * WriteDocx.pt, after = 0 * WriteDocx.pt))

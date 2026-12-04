@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tables now render in Quarto docx documents executed with QuartoNotebookRunner, via the `QuartoNotebookRunner/openxml` MIME type [#TODO](https://github.com/PumasAI/SummaryTables.jl/pull/TODO).
 - Word tables no longer pick up paragraph spacing or default table style borders from the document they are inserted into [#TODO](https://github.com/PumasAI/SummaryTables.jl/pull/TODO).
 
 ## 3.9.0 - 2026-12-03
