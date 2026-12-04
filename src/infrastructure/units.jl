@@ -71,18 +71,30 @@ Base.@kwdef struct TableStyle
 end
 
 """
-    DocxDefaults(; base_fontsize = default)
+    DocxDefaults(; base_fontsize = default, width = default)
 
 Backend-specific defaults for the `docx` output. Because Word cannot express
 font-relative lengths, a table's `Em` lengths are converted to absolute points
 at export time relative to `base_fontsize`, a `Pt` length such as `12pt` that
 should match the font size of the surrounding document.
 
+`width` sets the width of the table and accepts anything that converts to a
+`WriteDocx.TableWidth`, for example `100 * WriteDocx.percent` to fill the text
+column, a length such as `15 * WriteDocx.cm`, or `WriteDocx.automatic`. Word
+distributes the columns by content within that width.
+
 Options left unset fall back to the `docx` default and finally to the
-package default of `10pt`.
+package defaults of `10pt` and no width, which lets Word size the table
+to its content.
 """
 struct DocxDefaults <: AbstractDefaults
     base_fontsize::Union{Default,Pt}
+    width::Union{Default,WriteDocx.TableWidth}
 end
-DocxDefaults(; base_fontsize = default) = DocxDefaults(base_fontsize)
-DocxDefaults(base_fontsize::Real) = error("`DocxDefaults` `base_fontsize` must be a `Pt` length such as `$(base_fontsize)pt`, not a bare number.")
+DocxDefaults(; base_fontsize = default, width = default) = DocxDefaults(docx_base_fontsize(base_fontsize), docx_width(width))
+
+docx_base_fontsize(base_fontsize::Real) = error("`DocxDefaults` `base_fontsize` must be a `Pt` length such as `$(base_fontsize)pt`, not a bare number.")
+docx_base_fontsize(base_fontsize) = base_fontsize
+
+docx_width(::Default) = default
+docx_width(width) = convert(WriteDocx.TableWidth, width)
