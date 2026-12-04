@@ -30,6 +30,8 @@ function resolve_docx_base_fontsize(docx::DocxDefaults)
     fallback(docx.base_fontsize, fallback(theme.base_fontsize, 10pt)).value
 end
 
+resolve_docx_width(docx::DocxDefaults) = fallback(docx.width, fallback(defaults().docx.width, nothing))
+
 """
     to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
 
@@ -142,6 +144,7 @@ function to_docx(ct::Table, docx::DocxDefaults = DocxDefaults())
 
     tablenode = WriteDocx.Table(tablerows,
         WriteDocx.TableProperties(
+            width = resolve_docx_width(docx),
             margins = WriteDocx.TableLevelCellMargins(
                 top = WriteDocx.pt * (0.5 * measures.row_padding_pt),
                 bottom = WriteDocx.pt * (0.5 * measures.row_padding_pt),

@@ -1396,6 +1396,17 @@ end
     @test startswith(openxml, "<w:tbl>")
 end
 
+@testset "DocxDefaults width" begin
+    t = Table([SpannedCell(1, 1, "A"), SpannedCell(2, 1, "B")], 1, nothing)
+    xml(node) = string(WriteDocx.to_xml(node))
+    @test !occursin("w:tblW", xml(to_docx(t)))
+    @test occursin("""<w:tblPr><w:tblW w:type="pct" w:w="5000"/>""", xml(to_docx(t, DocxDefaults(width = 100 * W.percent))))
+    themed_xml = SummaryTables.with_defaults(() -> xml(to_docx(t)); docx = (; width = 2 * W.inch))
+    @test occursin("""<w:tblPr><w:tblW w:type="dxa" w:w="2880"/>""", themed_xml)
+    themed_openxml = SummaryTables.with_defaults(() -> sprint(show, MIME"QuartoNotebookRunner/openxml"(), t); docx = (; width = W.automatic))
+    @test occursin("""<w:tblPr><w:tblW w:type="auto" w:w="0"/>""", themed_openxml)
+end
+
 @testset "Defaults" begin
     # Test that with_defaults works temporarily and doesn't affect subsequent code
     original_defaults = SummaryTables.defaults()
